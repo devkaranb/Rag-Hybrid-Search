@@ -1,0 +1,32 @@
+DOCUMENT: Professional Experience
+SUBJECT: Karan Bastola
+DOCUMENT_TYPE: work_experience
+SOURCE: User-provided resume
+
+EMPLOYER
+Lepide
+
+ROLE
+Product Developer
+
+PERIOD
+May 2024 – Present (as stated in the supplied resume)
+
+LOCATION
+Noida, India
+
+RESPONSIBILITIES
+- Develop and maintain enterprise web applications, primarily using PHP, Laravel, MySQL, and Node.js across backend development tasks.
+- Design and implement application modules, backend business logic, and product enhancements following MVC principles.
+- Work with RESTful APIs, integrations, and application-level workflows to support product functionality.
+- Investigate and resolve production bugs and application issues by debugging backend behavior, database operations, and integration flows.
+- Work with MySQL queries and query optimization while maintaining and enhancing application functionality.
+- Work with authentication and authorization concepts, including JWT and OAuth 2.0, as applicable to application requirements.
+- Collaborate with cross-functional teams on requirement gathering, development, client demonstrations, delivery coordination, and post-delivery support.
+- Handle production escalations, investigate reported issues, and coordinate timely resolutions to support application reliability.
+
+EXPERIENCE SUMMARY
+Karan's resume states 2+ years of professional experience in backend and web application development.
+
+RETRIEVAL NOTES
+Use this document for questions about Karan's employer, job title, employment period, responsibilities, enterprise application work, APIs, production support, debugging, and collaboration.

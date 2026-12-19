@@ -1,0 +1,48 @@
+{
+  "name": "rag-hybrid-search",
+  "version": "1.0.0",
+  "description": "A learning-focused Retrieval-Augmented Generation (RAG) project that will power an AI assistant on a separate portfolio website. The portfolio will call this project's API.",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "migrate": "node-pg-migrate",
+    "inspect-document": "node scripts/inspect-document.js",
+    "inspect-chunks": "node scripts/inspect-chunks.js",
+    "import-documents": "node scripts/import-documents.js",
+    "list-documents": "node scripts/list-documents.js",
+    "search-documents": "node scripts/search-documents.js",
+    "ask-knowledge-base": "node scripts/ask-knowledge-base.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/devkaranb/Rag-Hybrid-Search.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/devkaranb/Rag-Hybrid-Search/issues"
+  },
+  "homepage": "https://github.com/devkaranb/Rag-Hybrid-Search#readme",
+  "type": "module",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
+    "multer": "^2.5.0",
+    "node-pg-migrate": "^9.0.1",
+    "pdf-parse": "^2.4.5",
+    "pg": "^8.23.1",
+    "pino": "^10.4.0",
+    "pino-http": "^11.0.0",
+    "zod": "^4.6.7"
+  }
+}

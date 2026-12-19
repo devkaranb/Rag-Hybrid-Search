@@ -1,0 +1,35 @@
+DOCUMENT: Personal Profile
+SUBJECT: Karan Bastola
+DOCUMENT_TYPE: professional_profile
+SOURCE: User-provided resume; previously supplied portfolio URL
+LAST_PREPARED: 2026-12-19
+
+NAME
+Karan Bastola
+
+PROFESSIONAL TITLE
+Backend Engineer
+
+LOCATION
+Delhi, India
+
+PROFESSIONAL SUMMARY
+Backend Developer with 2+ years of professional experience building, maintaining, and enhancing web applications using PHP, Laravel, Node.js, and MySQL. Experienced in backend module development, RESTful APIs, webhooks, real-time application features, database operations, and production troubleshooting.
+
+AREAS OF KNOWLEDGE
+MVC architecture, query optimization, authentication and authorization, JWT, OAuth 2.0, Nginx, and load-balancing concepts.
+
+CONTACT
+Phone: +91-8860922438
+Email: karanbastola87@gmail.com
+Portfolio: https://portfolio-ai-ten-rose.vercel.app/
+
+PROFILE POSITIONING
+Karan's resume positions him as a Backend Engineer / Backend Developer with a PHP, Laravel, Node.js, REST API, and MySQL focus.
+
+LANGUAGES
+Hindi (Native)
+English (Professional)
+
+RETRIEVAL NOTES
+Use this document for questions about Karan's name, professional title, location, summary, contact details, portfolio, and overall backend profile.

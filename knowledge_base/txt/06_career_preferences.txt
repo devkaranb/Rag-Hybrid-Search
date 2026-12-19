@@ -1,0 +1,25 @@
+DOCUMENT: Career Profile and Preferences
+SUBJECT: Karan Bastola
+DOCUMENT_TYPE: career_profile
+SOURCE: User-provided resume and previously stated job-search preferences
+
+CURRENT PROFESSIONAL POSITIONING
+Backend Engineer / Backend Developer.
+
+TARGET ROLE DIRECTION
+The user has previously expressed interest in Full Stack Developer positioning for LinkedIn, while their supplied resume is titled Backend Engineer. For role matching, consider backend roles focused on PHP, Laravel, Node.js, REST APIs, and MySQL, as well as suitable full-stack roles that match the listed frontend experience.
+
+CORE PROFESSIONAL AREAS
+- PHP and Laravel backend development.
+- Node.js backend development.
+- RESTful APIs and integrations.
+- MySQL and database operations.
+- Authentication, authorization, JWT, and OAuth 2.0.
+- Production debugging and support.
+- Docker, Nginx, and infrastructure concepts.
+
+JOB APPLICATION CONTEXT PREVIOUSLY SHARED
+The user has been applying for developer roles in India and has asked for help preparing recruiter emails, WhatsApp messages, LinkedIn content, and job-profile summaries.
+
+IMPORTANT
+Do not assume a desired salary, notice period, availability date, or current job-search status from this document. Those details can change and should be confirmed from a current source.

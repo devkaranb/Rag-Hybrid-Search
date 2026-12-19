@@ -1,0 +1,11 @@
+DOCUMENT: Education
+SUBJECT: Karan Bastola
+DOCUMENT_TYPE: education
+SOURCE: User-provided resume
+
+- Master of Computer Applications (MCA), Indira Gandhi National Open University — In Progress.
+- Bachelor of Computer Applications (BCA), Indira Gandhi National Open University — 2025.
+- Master Diploma in Computer Application, Indian Institute of Computer Science, Delhi — 2024.
+
+RETRIEVAL NOTES
+Use this document for questions about Karan's academic qualifications and education.

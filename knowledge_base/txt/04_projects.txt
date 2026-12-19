@@ -1,0 +1,44 @@
+DOCUMENT: Projects
+SUBJECT: Karan Bastola
+DOCUMENT_TYPE: projects
+SOURCE: User-provided resume plus project details previously shared by the user in ChatGPT
+
+PROJECT 1: WEBPULSE
+Name: WebPulse – AI-Powered Website Health Monitoring Platform
+Status in supplied resume: Completed
+Technology listed in resume: Laravel 13, PHP, Laravel AI SDK
+
+DESCRIPTION
+WebPulse is an AI-powered platform designed to monitor and analyze websites, identify quality issues, and help users improve website health.
+
+FEATURES AND CAPABILITIES
+- Website health scoring to communicate overall quality and help prioritize improvement opportunities.
+- Analysis covering SEO.
+- Performance analysis.
+- Accessibility analysis.
+- Broken-link detection.
+- Mobile compatibility checks.
+- Metadata checks.
+- Security indicators.
+- Actionable recommendations to help website owners understand issues and potential improvements.
+- AI-assisted analysis and recommendations using the Laravel AI SDK.
+
+ADDITIONAL PROJECT CONTEXT PREVIOUSLY SHARED
+The broader planned product flow includes user login/signup, a dashboard, adding websites, starting scans/crawls, and viewing reports. Planned or discussed future capabilities include recurring scans and monitoring. Treat these as project direction or planned scope, not confirmed shipped features, unless another source verifies completion.
+
+PROJECT 2: LARAVEL WEB APPLICATION WITH REAL-TIME FEATURES
+Year: 2025
+Technology: Laravel, PHP, MySQL, HTML, CSS, JavaScript, AngularJS, Bootstrap
+
+DESCRIPTION AND IMPLEMENTATION
+- Built a full-stack Laravel application with user authentication, role-based authorization, and session management.
+- Implemented real-time notifications and live chat functionality using webhooks and event-driven architecture.
+- Developed responsive frontend interfaces using HTML, CSS, JavaScript, AngularJS, and Bootstrap.
+- Applied structured application design, error handling, and query optimization to support maintainability and application performance.
+
+PROJECT LINKS
+Portfolio: https://portfolio-ai-ten-rose.vercel.app/
+The supplied resume mentions GitHub Repository and Docker Hub Image Repository for WebPulse but does not include their actual URLs. Do not invent those links.
+
+RETRIEVAL NOTES
+Use this document for questions about WebPulse, AI-assisted website analysis, Laravel projects, real-time notifications, live chat, webhooks, event-driven architecture, and project technologies.

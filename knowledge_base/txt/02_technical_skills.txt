@@ -1,0 +1,56 @@
+DOCUMENT: Technical Skills
+SUBJECT: Karan Bastola
+DOCUMENT_TYPE: technical_skills
+SOURCE: User-provided resume
+
+PROGRAMMING LANGUAGES
+- PHP
+- JavaScript
+
+BACKEND TECHNOLOGIES
+- Laravel
+- Node.js
+- RESTful APIs
+- Webhooks
+- Event-Driven Architecture
+- MVC
+
+DATABASES
+- MySQL
+- SQLite
+- Redis
+- Database Operations
+- Query Optimization
+
+AUTHENTICATION AND SECURITY
+- Authentication
+- Authorization
+- Session Management
+- JWT
+- OAuth 2.0
+
+SERVER AND INFRASTRUCTURE
+- Nginx
+- Load-Balancing Concepts
+- Server Configuration
+
+FRONTEND TECHNOLOGIES
+- HTML5
+- CSS3
+- AngularJS
+- AJAX
+- Bootstrap
+
+TOOLS AND ENGINEERING
+- Git
+- Docker
+- Version Control
+- Debugging
+- Performance Optimization
+- Production Support
+
+SKILL CLAIM BOUNDARIES
+The resume lists the technologies and knowledge areas above. It does not assign a proficiency level to each individual skill. Do not claim expert-level proficiency unless another source explicitly supports it.
+
+RETRIEVAL NOTES
+Use this document for questions about programming languages, backend frameworks, databases, authentication, infrastructure, frontend technologies, tools, and engineering practices.

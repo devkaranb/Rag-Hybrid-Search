@@ -1,0 +1,15 @@
+DOCUMENT: Contact Details and Public Links
+SUBJECT: Karan Bastola
+DOCUMENT_TYPE: contact_information
+SOURCE: User-provided resume and previously supplied portfolio URL
+
+Name: Karan Bastola
+Location: Delhi, India
+Phone: +91-8860922438
+Email: karanbastola87@gmail.com
+Portfolio: https://portfolio-ai-ten-rose.vercel.app/
+
+LINK LIMITATIONS
+The resume displays Portfolio and LinkedIn labels but does not expose a LinkedIn URL in the extracted document text.
+The resume references a GitHub repository and Docker Hub image repository for WebPulse but does not provide their URLs.
+Do not infer or fabricate missing URLs.
