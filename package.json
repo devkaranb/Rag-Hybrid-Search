@@ -1,7 +1,7 @@
 {
   "name": "rag-hybrid-search",
   "version": "1.0.0",
-  "description": "A learning-focused Retrieval-Augmented Generation (RAG) project that will power an AI assistant on a separate portfolio website. The portfolio will call this project's API.",
+  "description": "A single-user RAG knowledge chat application with a protected admin area.",
   "main": "index.js",
   "directories": {
     "doc": "docs"
@@ -16,7 +16,9 @@
     "import-documents": "node scripts/import-documents.js",
     "list-documents": "node scripts/list-documents.js",
     "search-documents": "node scripts/search-documents.js",
-    "ask-knowledge-base": "node scripts/ask-knowledge-base.js"
+    "ask-knowledge-base": "node scripts/ask-knowledge-base.js",
+    "hash-admin-password": "node scripts/hash-admin-password.js",
+    "generate-session-secret": "node scripts/generate-session-secret.js"
   },
   "repository": {
     "type": "git",
@@ -31,11 +33,13 @@
   "homepage": "https://github.com/devkaranb/Rag-Hybrid-Search#readme",
   "type": "module",
   "dependencies": {
+    "connect-pg-simple": "^10.0.0",
     "cors": "^2.8.6",
     "dotenv": "^18.0.10",
     "ejs": "^7.0.2",
     "express": "^5.3.0",
     "express-rate-limit": "^8.7.6",
+    "express-session": "^1.19.0",
     "helmet": "^9.0.0",
     "multer": "^2.5.0",
     "node-pg-migrate": "^9.0.1",

@@ -10,8 +10,8 @@ async function main() {
     query: result.query,
     vector: result.vector,
     keyword: result.keyword,
-    fused: result.fused.map(({ document_id, original_filename, chunk_index, score, vector_rank, keyword_rank, content }) => ({
-      document_id, original_filename, chunk_index, score, vector_rank, keyword_rank, preview: content.slice(0, 300),
+    fused: result.fused.map(({ document_id, original_filename, chunk_index, section_title, score, vector_rank, keyword_rank, content }) => ({
+      document_id, original_filename, chunk_index, section_title, score, vector_rank, keyword_rank, preview: content.slice(0, 300),
     })),
     context: {
       selectedChunkCount: result.context.chunks.length,

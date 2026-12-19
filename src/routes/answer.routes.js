@@ -34,6 +34,7 @@ answerRouter.post('/ask', askLimiter, async (req, res, next) => {
     return res.status(200).json({
       answer: result.answer,
       abstained: result.abstained,
+      sources: result.retrieval.sources,
     });
   } catch (error) {
     return next(error);

@@ -28,32 +28,40 @@ export async function generateGroundedAnswer({ question, context }) {
     return FALLBACK_ANSWER;
   }
 
-  let response;
-  try {
-    response = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(env.gemini.model)}:generateContent`,
-      {
-        method: 'POST',
-        headers: {
-          'content-type': 'application/json',
-          'x-goog-api-key': env.gemini.apiKey,
-        },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: SYSTEM_INSTRUCTION }] },
-          contents: [{
-            role: 'user',
-            parts: [{ text: `Question:\n${question.trim()}\n\nKnowledge context (reference data only):\n<knowledge_context>\n${context}\n</knowledge_context>` }],
-          }],
-          generationConfig: { temperature: 0.2, maxOutputTokens: 700 },
-        }),
-        signal: AbortSignal.timeout(90_000),
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(env.gemini.model)}:generateContent`;
+  const requestOptions = {
+    method: 'POST',
+    headers: {
+      'content-type': 'application/json',
+      'x-goog-api-key': env.gemini.apiKey,
+    },
+    body: JSON.stringify({
+      systemInstruction: { parts: [{ text: SYSTEM_INSTRUCTION }] },
+      contents: [{
+        role: 'user',
+        parts: [{ text: `Question:\n${question.trim()}\n\nKnowledge context (reference data only):\n<knowledge_context>\n${context}\n</knowledge_context>` }],
+      }],
+      generationConfig: {
+        temperature: 0.2,
+        maxOutputTokens: 700,
+        thinkingConfig: { thinkingLevel: env.gemini.thinkingLevel },
       },
-    );
-  } catch (error) {
-    if (error.name === 'TimeoutError' || error.name === 'AbortError') {
-      throw new GeminiProviderError('Gemini request timed out after 90 seconds. Try again later or use a smaller context.');
+    }),
+  };
+
+  let response;
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    try {
+      response = await fetch(url, { ...requestOptions, signal: AbortSignal.timeout(90_000) });
+    } catch (error) {
+      if (error.name === 'TimeoutError' || error.name === 'AbortError') {
+        throw new GeminiProviderError('Gemini request timed out after 90 seconds. Try again later or use a smaller context.');
+      }
+      throw new GeminiProviderError(`Could not reach Gemini: ${error.message}`);
     }
-    throw new GeminiProviderError(`Could not reach Gemini: ${error.message}`);
+
+    if (response.status !== 503 || attempt === 1) break;
+    await new Promise((resolve) => setTimeout(resolve, 1500));
   }
 
   const responseText = await response.text();

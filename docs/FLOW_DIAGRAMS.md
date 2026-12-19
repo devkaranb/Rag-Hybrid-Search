@@ -1,52 +1,56 @@
-# Flow Diagrams
+# Application flow diagrams
 
-## Document ingestion
+These diagrams show the current implementation. Ingestion is synchronous in the upload request; there is no job queue.
 
-```mermaid
-flowchart TD
-    A[Admin signs in] --> B[Upload PDF or text file]
-    B --> C[Validate type and size]
-    C --> D[Store original file]
-    D --> E[Create ingestion job]
-    E --> F[Extract plain text]
-    F --> G[Split text into chunks]
-    G --> H[Request embeddings from Ollama]
-    H --> I[Store document, chunks, and vectors in PostgreSQL + pgvector]
-    I --> J[Show ingestion result in admin page]
-    C -. invalid .-> K[Return a clear validation error]
-    F -. extraction or provider failure .-> L[Mark job failed and expose retry/status]
-```
-
-## Question answering
+## Admin upload and indexing
 
 ```mermaid
 flowchart TD
-    A[Visitor opens the chat page and asks a question] --> B[Chat page sends API request]
-    B --> C[Validate request and apply limits]
-    C --> D[Embed question through Ollama]
-    D --> E[Vector search in PostgreSQL]
-    C --> F[Keyword search in PostgreSQL]
-    E --> G[Combine ranked results with RRF]
-    F --> G
-    G --> H[Build grounded prompt from selected chunks]
-    H --> I[Generate answer with Google Gemini]
-    I --> J[Return answer to chat page]
+    A[Admin signs in] --> B[Upload PDF or TXT]
+    B --> C{Allowed type and size?}
+    C -- No --> D[Show validation message]
+    C -- Yes --> E[Save original under uploads/]
+    E --> F[Extract and normalize text]
+    F --> G[Split into overlapping chunks]
+    G --> H[Embed chunks with Ollama]
+    H --> I[Persist document, chunks, vectors, and search data]
+    I --> J[Show status and chunk count]
+    H -. failure .-> K[Mark document failed; allow same-file retry]
 ```
 
-## Admin access and document management
+## Chat question
 
 ```mermaid
-flowchart LR
-    A[Admin browser] --> B[Login endpoint]
-    B --> C{Credentials valid?}
-    C -- No --> D[Reject login]
-    C -- Yes --> E[Create authenticated session]
-    E --> F[Protected admin pages and document API]
-    F --> G[Upload, list, or delete documents]
+flowchart TD
+    A[Visitor submits question] --> B[Validate request]
+    B --> C[Embed question once with Ollama]
+    C --> D[Vector cosine search]
+    B --> E[English full-text search]
+    D --> F[Reciprocal Rank Fusion]
+    E --> F
+    F --> G[Select up to 5 chunks and 8,000 characters]
+    G --> H{Evidence strong enough?}
+    H -- No --> I[Return abstention answer]
+    H -- Yes --> J[Ask Gemini using selected context]
+    J --> K[Return answer and source citations]
 ```
 
-## Design notes
+## Admin session
 
-- These diagrams describe the agreed intended direction; implementation details such as the web framework, session store, upload limits, queue, chunking strategy, and exact fusion query remain to be selected and documented in the relevant phase.
-- Answer citations are not part of the initial requested response experience. Source metadata should still be retained internally where practical for debugging and future improvements.
-- The ingestion job is shown as background work because it is a scale-friendly design target; the queue mechanism and local development setup will be decided before implementation.
+```mermaid
+sequenceDiagram
+    actor Admin
+    participant App as Express admin routes
+    participant DB as PostgreSQL session store
+    Admin->>App: Submit username and password
+    App->>App: Verify configured username and scrypt password hash
+    App->>DB: Save regenerated authenticated session
+    DB-->>App: Session persisted
+    App-->>Admin: HTTP-only session cookie
+    Admin->>App: Open protected admin page
+    App->>DB: Load session
+    DB-->>App: Authenticated session
+    App-->>Admin: Admin dashboard
+```
+
+For a component overview, see [ARCHITECTURE.md](ARCHITECTURE.md). For the embedding and retrieval details, see [IMPLEMENTATION_GUIDE.md](IMPLEMENTATION_GUIDE.md).

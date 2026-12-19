@@ -4,7 +4,9 @@ import { ingestDocumentFile } from '../src/services/document-ingestion.service.j
 import { pool } from '../src/database/pool.js';
 
 async function main() {
-  const inputPath = process.argv[2];
+  const args = process.argv.slice(2);
+  const reprocess = args.includes('--reprocess');
+  const inputPath = args.find((argument) => argument !== '--reprocess');
   if (!inputPath) throw new Error('Usage: npm run import-documents -- <file-or-directory>');
   const fs = await import('node:fs/promises');
   const resolvedPath = path.resolve(inputPath);
@@ -32,7 +34,7 @@ async function main() {
   let failedCount = 0;
   for (const file of files) {
     try {
-      console.log(JSON.stringify(await ingestDocumentFile(file)));
+      console.log(JSON.stringify(await ingestDocumentFile(file, { force: reprocess })));
     } catch (error) {
       failedCount += 1;
       console.error(JSON.stringify({ file: path.basename(file), status: 'failed', error: error.message }));

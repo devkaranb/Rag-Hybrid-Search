@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f6fa">
+    <meta name="description" content="Ask questions and get grounded answers from the knowledge base.">
+    <title><%= pageTitle %> · RAG Knowledge Base</title>
+    <link rel="stylesheet" href="/chat.css">
+    <script src="/chat.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Application information">
+        <a class="brand" href="/" aria-label="Knowledge Base home">
+          <span class="brand-mark" aria-hidden="true">K</span>
+          <span class="brand-name">Knowledge<span>Base</span></span>
+        </a>
+
+        <div class="sidebar-copy">
+          <p class="eyebrow">YOUR PRIVATE LIBRARY</p>
+          <h1>Answers grounded in what you know.</h1>
+          <p>Ask a question and the assistant will search the knowledge base before it responds.</p>
+        </div>
+
+        <div class="sidebar-note">
+          <span class="note-icon" aria-hidden="true">✳</span>
+          <p>When the library doesn’t have enough information, the assistant will say so.</p>
+        </div>
+
+        <div class="sidebar-footer">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Knowledge assistant</span>
+          <span class="version-label">LOCAL</span>
+        </div>
+      </aside>
+
+      <main class="main-panel">
+        <header class="topbar">
+          <div class="mobile-brand">
+            <span class="brand-mark" aria-hidden="true">K</span>
+            <span>KnowledgeBase</span>
+          </div>
+          <div class="topbar-title">
+            <span class="eyebrow">RAG ASSISTANT</span>
+            <h2>Knowledge chat</h2>
+          </div>
+          <a class="admin-link" href="/admin/login">Admin</a>
+          <button class="clear-button" id="clear-chat" type="button" title="Clear conversation">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>
+            <span>Clear chat</span>
+          </button>
+        </header>
+
+        <section class="conversation" aria-label="Conversation">
+          <div class="message-list" id="message-list" role="log" aria-live="polite" aria-relevant="additions text">
+            <article class="message assistant-message welcome-message">
+              <div class="avatar assistant-avatar" aria-hidden="true">K</div>
+              <div class="message-body">
+                <div class="message-meta"><strong>Knowledge assistant</strong><span>Just now</span></div>
+                <div class="message-card">
+                  <p>Hi! I can answer questions using information in the knowledge base. What would you like to know?</p>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="suggestions" id="suggestions" aria-label="Suggested questions">
+            <p>TRY ASKING</p>
+            <div class="suggestion-list">
+              <button type="button" class="suggestion-chip" data-question="What technologies does Karan use?">What technologies does Karan use?</button>
+              <button type="button" class="suggestion-chip" data-question="Tell me about Karan's professional experience.">Tell me about professional experience</button>
+              <button type="button" class="suggestion-chip" data-question="What projects has Karan built?">What projects has Karan built?</button>
+            </div>
+          </div>
+        </section>
+
+        <footer class="composer-wrap">
+          <form class="composer" id="chat-form">
+            <label class="visually-hidden" for="question-input">Ask a question about the knowledge base</label>
+            <textarea id="question-input" name="question" rows="1" maxlength="1000" placeholder="Ask anything about the knowledge base…" required></textarea>
+            <div class="composer-actions">
+              <span class="input-hint">Answers are based on the indexed documents</span>
+              <div class="send-group">
+                <span id="character-count" class="character-count">0 / 1000</span>
+                <button class="send-button" id="send-button" type="submit" aria-label="Send question">
+                  <span>Ask</span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </button>
+              </div>
+            </div>
+          </form>
+          <p class="privacy-note">The assistant may make mistakes. Check important details against the source documents.</p>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>

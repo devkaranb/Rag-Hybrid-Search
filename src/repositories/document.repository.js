@@ -5,7 +5,7 @@ function toVectorLiteral(values) {
   return `[${values.join(',')}]`;
 }
 
-export async function claimDocument({ originalFilename, storageKey, mimeType, fileSizeBytes, contentSha256 }) {
+export async function claimDocument({ originalFilename, storageKey, mimeType, fileSizeBytes, contentSha256, force = false }) {
   const client = await pool.connect();
   try {
     await client.query('BEGIN');
@@ -19,19 +19,19 @@ export async function claimDocument({ originalFilename, storageKey, mimeType, fi
 
     if (inserted.rowCount) {
       await client.query('COMMIT');
-      return { id: inserted.rows[0].id, isNew: true };
+      return { id: inserted.rows[0].id, isNew: true, storageKey };
     }
 
     const existingResult = await client.query(
-      `SELECT id, status FROM documents WHERE content_sha256 = $1 FOR UPDATE`,
+      `SELECT id, status, storage_key FROM documents WHERE content_sha256 = $1 FOR UPDATE`,
       [contentSha256],
     );
     const existing = existingResult.rows[0];
     if (!existing) throw new Error('Could not find document after duplicate content conflict.');
 
-    if (existing.status === 'completed' || existing.status === 'processing') {
+    if (existing.status === 'processing' || (existing.status === 'completed' && !force)) {
       await client.query('COMMIT');
-      return { id: existing.id, isNew: false, status: existing.status };
+      return { id: existing.id, isNew: false, status: existing.status, storageKey: existing.storage_key };
     }
 
     await client.query(
@@ -41,7 +41,7 @@ export async function claimDocument({ originalFilename, storageKey, mimeType, fi
     );
     await client.query('DELETE FROM document_chunks WHERE document_id = $1', [existing.id]);
     await client.query('COMMIT');
-    return { id: existing.id, isNew: false, retry: true };
+    return { id: existing.id, isNew: false, retry: true, storageKey };
   } catch (error) {
     await client.query('ROLLBACK').catch(() => {});
     throw error;
@@ -57,9 +57,9 @@ export async function saveDocumentChunks(documentId, chunks, embeddings) {
     await client.query('BEGIN');
     for (let index = 0; index < chunks.length; index += 1) {
       await client.query(
-        `INSERT INTO document_chunks (document_id, chunk_index, content, embedding, embedding_model)
-         VALUES ($1, $2, $3, $4::vector, $5)`,
-        [documentId, chunks[index].chunkIndex, chunks[index].content, toVectorLiteral(embeddings[index]), env.ollama.embeddingModel],
+        `INSERT INTO document_chunks (document_id, chunk_index, section_title, content, embedding, embedding_model)
+         VALUES ($1, $2, $3, $4, $5::vector, $6)`,
+        [documentId, chunks[index].chunkIndex, chunks[index].sectionTitle, chunks[index].content, toVectorLiteral(embeddings[index]), env.ollama.embeddingModel],
       );
     }
     await client.query(
@@ -92,9 +92,17 @@ export async function listDocuments() {
   return result.rows;
 }
 
+export async function deleteDocument(documentId) {
+  const result = await pool.query(
+    'DELETE FROM documents WHERE id = $1 RETURNING id, original_filename, storage_key',
+    [documentId],
+  );
+  return result.rows[0] ?? null;
+}
+
 export async function searchVector(embedding, limit = 5, documentId = null) {
   const result = await pool.query(
-    `SELECT d.id AS document_id, d.original_filename, c.chunk_index, c.content,
+    `SELECT d.id AS document_id, d.original_filename, c.chunk_index, c.section_title, c.content,
             c.embedding <=> $1::vector AS distance,
             1 - (c.embedding <=> $1::vector) AS similarity
      FROM document_chunks c
@@ -114,7 +122,7 @@ export async function searchKeyword(query, limit = 5, documentId = null) {
   if (!tsQuery) return [];
 
   const result = await pool.query(
-    `SELECT d.id AS document_id, d.original_filename, c.chunk_index, c.content,
+    `SELECT d.id AS document_id, d.original_filename, c.chunk_index, c.section_title, c.content,
             ts_rank_cd(c.search_vector, to_tsquery('english', $1)) AS rank
      FROM document_chunks c
      JOIN documents d ON d.id = c.document_id

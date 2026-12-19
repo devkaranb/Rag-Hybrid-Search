@@ -14,6 +14,10 @@ const envSchema = z.object({
   EMBEDDING_MODEL: z.string().min(1).default('embeddinggemma:300m'),
   GEMINI_API_KEY: z.string().default(''),
   GEMINI_MODEL: z.string().min(1).default('gemini-3.8-flash'),
+  GEMINI_THINKING_LEVEL: z.enum(['low', 'medium', 'high']).default('low'),
+  ADMIN_USERNAME: z.string().trim().min(1).default('admin'),
+  ADMIN_PASSWORD_HASH: z.string().default(''),
+  SESSION_SECRET: z.string().default('').refine((value) => value.length === 0 || value.length >= 32, 'SESSION_SECRET must be at least 32 characters.'),
 });
 
 const result = envSchema.safeParse(process.env);
@@ -44,5 +48,11 @@ export const env = {
   gemini: {
     apiKey: result.data.GEMINI_API_KEY,
     model: result.data.GEMINI_MODEL,
+    thinkingLevel: result.data.GEMINI_THINKING_LEVEL.toUpperCase(),
+  },
+  admin: {
+    username: result.data.ADMIN_USERNAME,
+    passwordHash: result.data.ADMIN_PASSWORD_HASH,
+    sessionSecret: result.data.SESSION_SECRET,
   },
 };

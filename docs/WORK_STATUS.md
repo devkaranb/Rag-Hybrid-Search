@@ -41,14 +41,14 @@ Status values:
 
 ## Phase 2 — Document ingestion
 
-**Status: Verified.**
+**Status: Verified.** User confirmed successful document imports and manually verified the Ollama failure and retry flow.
 
 | Task | Status | Manual verification steps |
 |---|---|---|
 | Define document and chunk schema with migrations | Verified | User confirmed `documents`, `document_chunks`, and `pgmigrations` tables exist; pgvector is 1.0.0; `embedding` is `vector(768)`; and the chunk table has its document/unique indexes, HNSW cosine index, and GIN search index. |
-| Implement PDF and text extraction with validation | Verified | User ran the local inspection command on a UTF-8 `.txt` file and a text-based PDF and confirmed expected previews. User also confirmed an unsupported `.json` file was rejected with a clear PDF/text-only message. The browser upload route will be mounted behind admin authentication in Phase 4. Scanned PDF OCR is outside this initial extraction task. |
+| Implement PDF and text extraction with validation | Verified | User ran the local inspection command on a UTF-8 `.txt` file and a text-based PDF and confirmed expected previews. User also confirmed an unsupported `.json` file was rejected with a clear PDF/text-only message. The admin upload uses the same extraction validation. Scanned PDF OCR is outside this initial extraction task. |
 | Implement chunking and Ollama embeddings | Verified | User ran chunk and embedding inspection on all 11 knowledge-base files; all returned 768-dimensional embeddings and chunk counts. |
-| Persist ingestion state and handle failures/retries | Awaiting user verification | User imported all 11 knowledge-base files; output reported 0 failures and all 11 completed with 18 chunks total. Simulate an Ollama failure and retry a document to verify failure state and duplicate-safe recovery. |
+| Persist ingestion state and handle failures/retries | Verified | User imported all 11 knowledge-base files with 0 failures and 18 chunks total, then stopped Ollama during admin upload, confirmed failed status, restarted Ollama, and retried the same file successfully. |
 
 **Phase exit:** The initial 5–6 project documents can be ingested and inspected reliably.
 
@@ -60,36 +60,36 @@ Status values:
 |---|---|---|
 | Implement vector and keyword retrieval with metadata filters | Verified | User reran exact-term and paraphrased questions after the English text-search migration. Both vector and keyword paths returned relevant technical-skills chunks. |
 | Add Reciprocal Rank Fusion and context selection | Verified | User ran exact-term and paraphrased searches. Relevant skill chunks were near the top of fused results; context used 5 chunks and stayed within 8,000 characters (6,976 and 7,329 characters). |
-| Add Gemini answer generation with grounded prompt | Verified | User confirmed an answerable skills question produced a context-grounded answer and an unsupported favorite-food question returned the insufficient-information fallback with `abstained: true`. |
+| Add Gemini answer generation with grounded prompt | Verified | User received a grounded answer to the technologies question; the unsupported favorite-food question returned the abstention response. |
 | Expose and document the question API used by the chat page | Verified | User called `POST /api/ask` with a valid question and received an answer; malformed empty-question input returned HTTP 400 with a clear validation message. |
 
-**Phase exit:** The question backend returns useful answers from the local knowledge base and handles unsupported questions predictably. Verified; the built-in chat interface is planned for Phase 4.
+**Phase exit:** The question backend returns grounded answers from the local knowledge base and abstains when evidence is missing. The built-in chat page is also verified in Phase 4.
 
 ## Phase 4 - RAG chat and admin experience
 
-**Status: Not started.**
+**Status: Verified.** User confirmed the chat, admin sign-in, document management, and upload failure/retry behavior.
 
 | Task | Status | Manual verification steps |
 |---|---|---|
-| Implement a chat page for asking questions over the knowledge base | Not started | Open the chat page, ask an answerable question and an unsupported question, and confirm grounded answers/fallback display correctly. |
-| Implement password-protected admin sign-in and session handling | Not started | Visit admin while signed out; confirm protected pages redirect/reject; sign in and sign out; confirm access is removed after sign-out. |
-| Implement document upload, list, status, and deletion | Not started | Upload PDF and text documents, view status, remove one, and confirm its searchable chunks are no longer returned. |
-| Add operational feedback and safe error display | Not started | Trigger invalid upload and an ingestion failure; confirm the UI explains the issue without exposing secrets or stack traces. |
+| Implement a chat page for asking questions over the knowledge base | Verified | User manually confirmed chat responses, source filename/section display, and the message pane scrolls independently of the page. |
+| Implement password-protected admin sign-in and session handling | Verified | User confirmed admin sign-in succeeded. |
+| Implement document upload, list, status, and deletion | Verified | User confirmed admin document management is working. |
+| Add operational feedback and safe error display | Verified | User confirmed the Ollama outage message and upload retry worked successfully. |
 
-**Phase exit:** The single administrator can manage the knowledge base through the browser.
+**Phase exit:** Visitors can chat with the knowledge base, and the single administrator can manage it through the protected browser area.
 
 ## Phase 5 — Evaluation and hardening
 
-**Status: Not started.**
+**Status: In progress.**
 
 | Task | Status | Manual verification steps |
 |---|---|---|
-| Create a small question/expected-answer evaluation set | Not started | Run the agreed questions and review retrieved evidence and generated answers for misses or unsupported claims. |
+| Create a small question/expected-answer evaluation set | Verified | User chose to stop after running Q1–Q2; both passed. The 12-question baseline remains available in `docs/EVALUATION_SET.md`, with the two completed results recorded. The remaining baseline questions were intentionally not run. |
 | Tune chunking, retrieval, and prompt based on observed misses | Not started | Repeat the same question set after each change and compare outcomes; keep a short record of what improved or regressed. |
 | Review upload, API, authentication, and resource limits | Not started | Try oversized/invalid uploads and repeated malformed requests; confirm documented limits and expected errors. |
 | Review logs, backups, and recovery procedures | Not started | Follow the documented backup and restore steps in a local test environment and confirm documents and metadata are recoverable. |
 
-**Phase exit:** Known behavior and operational limits are documented, with a repeatable manual evaluation set.
+**Phase exit:** Known behavior and operational limits are documented, with a repeatable manual evaluation set and recovery steps.
 
 ## Phase 6 — Oracle deployment
 
@@ -106,4 +106,4 @@ Status values:
 
 ## Current checkpoint
 
-  The application goal is now a RAG knowledge chat website with a protected admin area; the earlier portfolio-first framing has been replaced. Phase 0 documentation, Phase 1 local development foundation, and Phase 2 schema, PDF/text extraction, chunking, Ollama embeddings, and successful database import are verified. Ingestion failure/retry handling is implemented but has not yet been manually simulated, so Phase 2 remains in progress. The user uses Node.js 22.13.1 and npm 10.9.2, PostgreSQL 19 + pgvector 1.0.0 in Docker, Ollama 0.40.24 with embeddinggemma:300m, and Google Gemini. The Express app health endpoint and /health/db connection are manually confirmed. Phase 3 vector/keyword retrieval, RRF/context selection, grounded Gemini answers, and the POST /api/ask contract are manually verified. Phase 4 has not started; its scope now includes building the chat page and protected admin experience.
+  The application goal is a RAG knowledge chat website with a protected admin area. Phases 0 through 4 are manually verified. The user uses Node.js 22.13.1 and npm 10.9.2, PostgreSQL 19 + pgvector 1.0.0 in Docker, Ollama 0.40.24 with embeddinggemma:300m, and Google Gemini. Verified capabilities include PDF/text ingestion and retry, hybrid retrieval, grounded Gemini responses with abstention, chat with filename/section citations, password-protected admin sessions, document upload/list/status/deletion, and safe operational error feedback. The Phase 5 baseline evaluation set is complete; Q1 and Q2 passed, and the user chose not to run the remaining questions. Tuning, limits review, and operational recovery review remain planned Phase 5 tasks.

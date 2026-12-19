@@ -17,7 +17,12 @@ async function main() {
 
   for (const chunk of chunks) {
     const embedding = await embedDocumentChunk(chunk.content);
-    results.push({ chunkIndex: chunk.chunkIndex, characters: chunk.content.length, dimensions: embedding.length });
+    results.push({
+      chunkIndex: chunk.chunkIndex,
+      sectionTitle: chunk.sectionTitle,
+      characters: chunk.content.length,
+      dimensions: embedding.length,
+    });
   }
 
   console.log(JSON.stringify({

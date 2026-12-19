@@ -18,6 +18,7 @@ export function fuseRankedCandidates(vectorResults, keywordResults, {
         document_id: candidate.document_id,
         original_filename: candidate.original_filename,
         chunk_index: candidate.chunk_index,
+        section_title: candidate.section_title,
         content: candidate.content,
         score: 0,
         vector_rank: null,

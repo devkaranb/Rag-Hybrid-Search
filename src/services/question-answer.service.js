@@ -34,7 +34,13 @@ export async function answerKnowledgeBaseQuestion(question) {
       chunksUsed: retrieval.context.chunks.length,
       contextCharacters: retrieval.context.characterCount,
       contextCharacterLimit: retrieval.context.maxCharacters,
-      sources: retrieval.context.chunks.map(({ original_filename, chunk_index }) => ({ original_filename, chunk_index })),
+      sources: evidence.supported
+        ? retrieval.context.chunks.map(({ original_filename, chunk_index, section_title }) => ({
+          filename: original_filename,
+          section: section_title || `Chunk ${chunk_index + 1}`,
+          chunkIndex: chunk_index,
+        }))
+        : [],
       evidenceScores: {
         bestVectorSimilarity: Number(evidence.bestSimilarity.toFixed(4)),
         bestKeywordRank: Number(evidence.bestKeywordRank.toFixed(4)),

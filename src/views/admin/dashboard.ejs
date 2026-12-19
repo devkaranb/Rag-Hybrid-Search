@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f6fa">
+    <title><%= pageTitle %> · RAG Knowledge Base</title>
+    <link rel="stylesheet" href="/admin.css">
+  </head>
+  <body>
+    <main class="auth-shell dashboard-shell">
+      <a class="brand" href="/" aria-label="Back to knowledge chat">
+        <span class="brand-mark" aria-hidden="true">K</span>
+        <span>Knowledge<span class="brand-light">Base</span></span>
+      </a>
+
+      <section class="auth-card dashboard-card">
+        <p class="eyebrow">ADMIN AREA</p>
+        <h1>Manage knowledge</h1>
+        <p class="intro">Signed in as <strong><%= username %></strong>.</p>
+
+        <% if (message) { %><p class="notice" role="status"><%= message %></p><% } %>
+        <% if (error) { %><p class="form-error" role="alert"><%= error %></p><% } %>
+
+        <section class="manage-section" aria-labelledby="upload-heading">
+          <h2 id="upload-heading">Add a document</h2>
+          <p class="manage-help">Upload one text based PDF or UTF-8 .txt file, up to 10 MB.</p>
+          <form class="upload-form" action="/admin/documents" method="post" enctype="multipart/form-data">
+            <label class="field-label" for="document">Choose a file</label>
+            <input id="document" name="document" type="file" accept=".pdf,.txt,application/pdf,text/plain" required>
+            <button class="primary-button" type="submit">Upload and index</button>
+          </form>
+        </section>
+
+        <section class="manage-section" aria-labelledby="documents-heading">
+          <div class="section-heading">
+            <div>
+              <h2 id="documents-heading">Documents</h2>
+              <p class="manage-help"><%= documents.length %> document(s) in the knowledge base</p>
+            </div>
+          </div>
+          <% if (documents.length) { %>
+            <div class="document-list">
+              <% documents.forEach((document) => { %>
+                <article class="document-row">
+                  <div class="document-details">
+                    <strong><%= document.original_filename %></strong>
+                    <span class="document-meta"><%= document.status %> · <%= document.chunk_count %> chunk(s) · <%= Math.ceil(Number(document.file_size_bytes) / 1024) %> KB</span>
+                    <% if (document.status === 'failed') { %><span class="document-meta">Ingestion failed. Upload the file again to retry.</span><% } %>
+                  </div>
+                  <form action="/admin/documents/<%= document.id %>/delete" method="post" onsubmit="return confirm('Delete this document and its searchable chunks?')">
+                    <button class="delete-button" type="submit">Delete</button>
+                  </form>
+                </article>
+              <% }); %>
+            </div>
+          <% } else { %>
+            <p class="empty-state">No documents yet. Upload a PDF or text file to get started.</p>
+          <% } %>
+        </section>
+
+        <div class="dashboard-actions">
+          <a class="secondary-button" href="/">Open chat</a>
+          <form action="/admin/logout" method="post">
+            <button class="logout-button" type="submit">Sign out</button>
+          </form>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

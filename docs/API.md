@@ -26,11 +26,18 @@ HTTP `200`
 ```json
 {
   "answer": "Karan uses PHP, JavaScript, Laravel, Node.js, and the other technologies listed in his profile.",
-  "abstained": false
+  "abstained": false,
+  "sources": [
+    {
+      "filename": "Karan_Technical_Skills.pdf",
+      "section": "Technical Skills",
+      "chunkIndex": 0
+    }
+  ]
 }
 ```
 
-When retrieval finds insufficient evidence, `answer` contains the standard insufficient-information response and `abstained` is `true`.
+`sources` lists the knowledge-base file and detected section headings included in the answer context. When retrieval finds insufficient evidence, `answer` contains the standard insufficient-information response, `abstained` is `true`, and `sources` is empty.
 
 ### Errors
 

@@ -1,40 +1,50 @@
-# Proposed Project Structure
+# Project structure
 
-This is the target structure for the Node.js RAG chat application. The application serves a chat page and a password-protected admin area; the question API is used by the chat page and remains available for future integrations.
+This tree reflects the current repository, rather than a future target layout.
 
 ```text
-rag-knowledge-chat/
-├── docs/                         # Architecture, flows, dependencies, task plan
+Rag Hybrid Search/
+├── docs/
+│   ├── ADMIN.md
+│   ├── API.md
+│   ├── ARCHITECTURE.md
+│   ├── DEPENDENCIES.md
+│   ├── EVALUATION_SET.md
+│   ├── FLOW_DIAGRAMS.md
+│   ├── IMPLEMENTATION_GUIDE.md
+│   ├── PROJECT_STRUCTURE.md
+│   └── WORK_STATUS.md
+├── knowledge_base/              # Source PDF and TXT material for import
+├── migrations/                  # Versioned PostgreSQL and pgvector schema
+├── public/                      # Chat/admin styles and browser JavaScript
+├── scripts/                     # Import, inspect, search, ask, and secret helpers
 ├── src/
-│   ├── app.js                    # HTTP app composition
-│   ├── server.js                 # Startup and graceful shutdown
-│   ├── config/                   # Validated environment configuration
-│   ├── routes/                   # HTTP route definitions
-│   ├── controllers/              # Request/response handling
-│   ├── middleware/              # Authentication, validation, errors, limits
-│   ├── services/                 # Ingestion, retrieval, answer generation
-│   ├── repositories/             # Persistence and search queries
-│   ├── providers/                # Ollama embeddings, Gemini generation
-│   ├── repositories/             # Persistence and search queries
-│   ├── database/                 # Connection, migrations, transaction helpers
-│   ├── storage/                  # Local document storage adapter
-│   └── utils/                    # Shared small utilities
-├── migrations/                   # Versioned database schema changes
-├── scripts/                      # Operational and development scripts
-├── test/                         # Automated tests, if/when added
-├── .env.example                  # Names and safe example values only
+│   ├── app.js                    # Express middleware and route composition
+│   ├── server.js                 # HTTP startup and graceful shutdown
+│   ├── config/env.js             # Validated environment configuration
+│   ├── database/pool.js          # PostgreSQL connection pool
+│   ├── middleware/               # PostgreSQL-backed admin sessions
+│   ├── repositories/             # Document/chunk SQL and search queries
+│   ├── routes/                   # Health, chat API, page, and admin routes
+│   ├── services/                 # Extraction, chunking, embeddings, RAG, Gemini
+│   └── views/                    # EJS chat and admin pages
+├── uploads/                      # Runtime admin uploads; ignored by Git
+├── .env.example                  # Safe variable names and blank secret values
 ├── .gitignore
 ├── package.json
-├── README.md
-└── uploads/                       # Runtime files; ignored by version control
+├── package-lock.json
+├── rag-hybrid-search-guide.md    # RAG concepts aligned with the current design
+└── README.md
 ```
 
-## Structure guidelines
+## Main request paths
 
-- Keep HTTP handlers thin; put workflow logic in services.
-- Keep provider-specific calls behind provider adapters so model/provider changes stay localized.
-- Keep SQL and persistence details in repositories/database modules.
-- Treat uploaded files as runtime data, not source code; exclude them and secrets from version control.
-- Use migrations as the source of truth for schema changes.
-- Add a queue only when ingestion is implemented; the initial queue technology is not yet chosen.
-- Add files only when a phase needs them. This diagram is a direction, not a demand to create empty folders up front.
+- `src/app.js` configures Helmet, CORS, body limits, static files, general rate limiting, and mounts routes.
+- `src/routes/answer.routes.js` validates and limits `POST /api/ask` requests.
+- `src/services/retrieval.service.js` obtains query embeddings, runs hybrid search, fuses ranks, and selects context.
+- `src/services/question-answer.service.js` applies the evidence gate; `src/services/gemini-answer.service.js` handles grounded generation.
+- `src/routes/admin.routes.js` protects admin pages and manages document uploads, listing, retries, and deletion.
+- `src/services/document-ingestion.service.js` coordinates extraction, chunking, Ollama embeddings, and persistence.
+- `src/repositories/document.repository.js` contains document/chunk SQL, vector search, full-text search, and deletion.
+
+See [ARCHITECTURE.md](ARCHITECTURE.md) for component and sequence diagrams and [IMPLEMENTATION_GUIDE.md](IMPLEMENTATION_GUIDE.md) for implementation details.
