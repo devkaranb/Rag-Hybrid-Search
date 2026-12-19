@@ -23,8 +23,8 @@ flowchart LR
 
     subgraph Local[Local services and storage]
       Ollama[Ollama<br/>EmbeddingGemma 300M]
-      PostgreSQL[(PostgreSQL + pgvector)]
-      Uploads[(Ignored uploads/ directory)]
+      PostgreSQL["PostgreSQL with pgvector"]
+      Uploads["Ignored uploads directory"]
     end
 
     Gemini[Google Gemini API]

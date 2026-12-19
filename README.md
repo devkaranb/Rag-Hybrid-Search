@@ -6,22 +6,22 @@ A single-user Retrieval-Augmented Generation (RAG) application. Visitors ask que
 
 ```mermaid
 flowchart LR
-    Visitor[Visitor browser] --> Chat[Express chat page]
-    Admin[Admin browser] --> Auth[Protected admin area]
-    Chat --> Ask[POST /api/ask]
-    Auth --> Upload[Upload / list / delete]
-    Auth --> Sessions[(PostgreSQL sessions)]
-    Upload --> Extract[Validate, extract, chunk]
-    Extract --> EmbedDocs[Ollama EmbeddingGemma]
-    EmbedDocs --> Store[(PostgreSQL + pgvector)]
-    Ask --> EmbedQuery[Ollama query embedding]
-    EmbedQuery --> Search[Vector + full-text search]
+    Visitor["Visitor browser"] --> Chat["Express chat page"]
+    Admin["Admin browser"] --> Auth["Protected admin area"]
+    Chat --> Ask["Question API"]
+    Auth --> Upload["Upload, list, and delete"]
+    Auth --> Sessions["PostgreSQL session store"]
+    Upload --> Extract["Validate, extract, and chunk"]
+    Extract --> EmbedDocs["Ollama document embeddings"]
+    EmbedDocs --> Store["PostgreSQL with pgvector"]
+    Ask --> EmbedQuery["Ollama query embedding"]
+    EmbedQuery --> Search["Vector and full-text search"]
     Store --> Search
-    Search --> Fuse[Reciprocal Rank Fusion + evidence gate]
-    Fuse --> Gemini[Google Gemini]
+    Search --> Fuse["Rank fusion and evidence check"]
+    Fuse --> Gemini["Google Gemini"]
     Gemini --> Ask
     Ask --> Chat
-    Upload --> Files[(Local uploads directory)]
+    Upload --> Files["Local uploads directory"]
 ```
 
 The full diagram and step-by-step flows are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). The implementation details, including how embeddings and vectors are stored and searched, are in [docs/IMPLEMENTATION_GUIDE.md](docs/IMPLEMENTATION_GUIDE.md).
